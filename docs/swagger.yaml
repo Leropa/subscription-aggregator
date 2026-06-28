@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: Subscription Aggregator API
+  version: 1.0.0
+paths:
+  /subscriptions:
+    post:
+      summary: Create a subscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                service_name:
+                  type: string
+                  example: "Yandex Plus"
+                price:
+                  type: integer
+                  example: 400
+                user_id:
+                  type: string
+                  format: uuid
+                  example: "60601fee-2bf1-4721-ae6f-7636e79a0cba"
+                start_date:
+                  type: string
+                  example: "07-2025"
+                end_date:
+                  type: string
+                  example: "07-2026"
+      responses:
+        '201':
+          description: Created
+  /subscriptions/aggregation/total:
+    get:
+      summary: Get total cost for period
+      parameters:
+        - name: start
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "01-2025"
+        - name: end
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "12-2025"
+        - name: user_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: service_name
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
